@@ -1,0 +1,43 @@
+#include <iostream>
+
+struct AggressiveMove {
+    void Move() const { std::cout << "Charging toward enemy!\n"; }
+};
+struct DefensiveMove {
+    void Move() const { std::cout << "Maintaining safe distance.\n"; }
+};
+
+struct MeleeAttack {
+    void Attack() const { std::cout << "Swinging sword!\n"; }
+};
+struct RangedAttack {
+    void Attack() const { std::cout << "Firing blaster!\n"; }
+};
+
+struct FightBack {
+    void React() const { std::cout << "Fighting back immediately!\n"; }
+};
+struct Retreat {
+    void React() const { std::cout << "Retreating to cover!\n"; }
+};
+
+template <typename MovePolicy, typename AttackPolicy, typename ReactionPolicy>
+class Robot : private MovePolicy, private AttackPolicy, private ReactionPolicy {
+public:
+    void Act() {
+        this->Move();
+        this->Attack();
+        this->React();
+    }
+};
+
+int main() {
+    Robot<AggressiveMove, MeleeAttack, FightBack> battleBot;
+    Robot<DefensiveMove, RangedAttack, Retreat>   scoutBot;
+
+    std::cout << "=== BattleBot ===\n";
+    battleBot.Act();
+
+    std::cout << "\n=== ScoutBot ===\n";
+    scoutBot.Act();
+}
